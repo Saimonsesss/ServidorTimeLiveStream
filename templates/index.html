@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Timing</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <link rel="icon" href="static/imagen/Logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet">
+  <meta name="theme-color" content="#f5f8fb">
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="tb-left">
+      <!-- El logo también hace RESET -->
+      <img id="resetBtn" class="tb-logo" src="static/imagen/Logo.svg" alt="VR Racing">
+      <div class="tb-title">
+        <h1>LIVE TIMING</h1>
+        <div id="pilots" class="tb-sub">Pilotos en pista: 0</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <img class="tb-logomps" src="static/imagen/Logo MP.svg"></span>
+      <span id="venue">Mallplaza Sur</span>
+    </div>
+  </header>
+
+  <!-- Fila superior: Video + Paneles rotativos -->
+  <section class="row row-top">
+    <div class="videoCard">
+      <div class="videoFrame">
+        <!-- Autoplay: inicia mute y se desmutea tras la primera interacción del usuario -->
+        <video id="heroVideo" autoplay muted playsinline controls></video>
+      </div>
+    </div>
+
+    <div class="tilesCard">
+      <div class="tilesHeader">
+        <h2 id="tilesTitle">BUTACAS</h2>
+        <div class="dots" id="dots">
+          <button class="dot active" data-i="0" aria-label="Butacas"></button>
+          <button class="dot" data-i="1" aria-label="Cockpit"></button>
+          <button class="dot" data-i="2" aria-label="Formula VR"></button>
+        </div>
+      </div>
+      <div id="tiles" class="tilesGrid"><!-- JS render --></div>
+    </div>
+  </section>
+
+  <!-- Fila inferior: Top 3 por categoría -->
+  <section class="row row-bottom">
+    <div class="strip">
+      <span class="strip-title">TOP 3 SESIONES DEL MES</span>
+      <span class="clock" id="clock">HH:MM:SS</span>
+    </div>
+
+    <div class="tables3">
+      <div class="tableCard">
+        <div class="tHead">BUTACA</div>
+        <table>
+          <thead>
+            <tr>
+              <th>PILOTO</th>
+              <th>MEJOR VUELTA</th>
+              <th>PISTA</th>
+            </tr>
+          </thead>
+          <tbody id="t-butaca"></tbody>
+        </table>
+      </div>
+
+      <div class="tableCard">
+        <div class="tHead">COCKPIT</div>
+        <table>
+          <thead>
+            <tr>
+              <th>PILOTO</th>
+              <th>MEJOR VUELTA</th>
+              <th>PISTA</th>
+            </tr>
+          </thead>
+          <tbody id="t-cockpit"></tbody>
+        </table>
+      </div>
+
+      <div class="tableCard">
+        <div class="tHead">FORMULA VR</div>
+        <table>
+          <thead>
+            <tr>
+              <th>PILOTO</th>
+              <th>MEJOR VUELTA</th>
+              <th>PISTA</th>
+            </tr>
+          </thead>
+          <tbody id="t-formula"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        © <span id="year"></span>Live Timing para VR Racing
+      </p>
+      <ul class="credits">
+        <li><strong>Diseño:</strong> Mauricio Godoy</li>
+        <li><strong>Desarrollo:</strong> Simón Aracena</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="static/app.js"></script>
+</body>
+
+</html>
